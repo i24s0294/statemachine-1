@@ -1,0 +1,7 @@
+out/
+.multitool/
+*.log
+Thumbs.db
+.DS_Store
+.idea/
+.vscode/

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Машина состояний — MultiTool</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+    <div class="brand">
+        <div class="logo">SM</div>
+        <div>
+            <h1>Машина состояний</h1>
+            <p class="muted">Клиент универсального исполнителя схем</p>
+        </div>
+    </div>
+    <div class="topbar-actions">
+        <button id="btn-custom" class="btn btn-ghost" type="button">Своя схема</button>
+        <button id="btn-new" class="btn" type="button">Новый процесс</button>
+        <button id="btn-reload" class="btn btn-ghost" type="button">Загрузить схему v2</button>
+    </div>
+</header>
+
+<main>
+    <section class="card custom-card" id="custom-panel" hidden>
+        <h2>Своя схема</h2>
+        <p class="hint">
+            Формат: <code>источник:событие:таргет</code>, по строке на переход. Строки с <code>#</code> — комментарии.
+            Стартовое состояние — источник из первой строки.
+        </p>
+        <textarea id="schema-text" spellcheck="false" placeholder="1:login:2&#10;2:show:2&#10;2:logout:1"></textarea>
+        <div class="custom-actions">
+            <label class="file-btn">
+                Выбрать файл .txt
+                <input type="file" id="schema-file" accept=".txt,text/plain" hidden>
+            </label>
+            <span class="hint file-name" id="schema-file-name"></span>
+            <span class="spacer"></span>
+            <button id="btn-apply-schema" class="btn btn-primary" type="button">Применить</button>
+            <button id="btn-cancel-schema" class="btn" type="button">Отмена</button>
+        </div>
+        <div class="notice notice-error" id="schema-error" hidden></div>
+    </section>
+
+    <div class="grid">
+        <section class="card state-card">
+            <h2>Текущее состояние</h2>
+            <div class="state-id" id="state-id">—</div>
+            <dl class="facts">
+                <div><dt>Схема</dt><dd id="fact-schema">—</dd></div>
+                <div><dt>Версия</dt><dd id="fact-version">—</dd></div>
+                <div><dt>Переходов</dt><dd id="fact-steps">0</dd></div>
+            </dl>
+        </section>
+
+        <section class="card">
+            <h2>Поддерживаемые события</h2>
+            <ul class="events" id="events"></ul>
+            <p class="hint" id="events-empty" hidden>В этом состоянии нет исходящих переходов.</p>
+        </section>
+    </div>
+
+    <section class="card send-card">
+        <h2>Отправить событие</h2>
+        <form id="event-form" autocomplete="off">
+            <input id="event-input" type="text" placeholder="например, login — или любое другое" maxlength="128" required>
+            <button class="btn btn-primary" type="submit">Отправить</button>
+        </form>
+        <p class="hint">Неподдерживаемое событие тоже можно отправить — сервер его отклонит и объяснит почему.</p>
+        <div id="notice" class="notice" hidden></div>
+    </section>
+
+    <section class="card">
+        <h2>История переходов</h2>
+        <ol class="history" id="history"></ol>
+        <p class="hint" id="history-empty">Пока ни одного перехода.</p>
+    </section>
+</main>
+
+<footer class="footer">
+    <span>POST /api/processes · POST /api/processes/{id}/events · POST /api/schema</span>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
